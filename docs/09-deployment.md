@@ -2,15 +2,17 @@
 
 2026-12-22부터 블로그도 Cloudflare Pages로 배포한다. 아래 GitHub Pages 절차는 이전 기록이다.
 
-- 블로그: Pages 프로젝트 `noleunja-blog`, 빌드 `python3 scripts/build.py && rm site/.build-output`, 출력 `site`, production branch `master`, 도메인 blog.noleunja.com(CNAME → noleunja-blog.pages.dev, 프록시).
-- 홈페이지: Pages 프로젝트 `noleunja`, 빌드 `python3 scripts/build_homepage.py`, 출력 `homepage-site`, 도메인 noleunja.com·www.noleunja.com.
+- 저장소: `slim8020/noleunja` (2026-12-25 `slim8020/slim8020.github.io`에서 이전). 이전 저장소는 월하관상(GitHub Pages, `gh-pages` 브랜치, moon.noleunja.com) 전용이다.
+- 블로그: Pages 프로젝트 `noleunja-tech-blog`, 빌드 `python3 scripts/build.py && rm site/.build-output`, 출력 `site`, production branch `master`, 도메인 blog.noleunja.com(CNAME → noleunja-tech-blog.pages.dev, 프록시).
+- 홈페이지: Pages 프로젝트 `noleunja-home`, 빌드 `python3 scripts/build_homepage.py`, 출력 `homepage-site`, 도메인 noleunja.com·www.noleunja.com(CNAME → noleunja-home.pages.dev, 프록시). Cloudflare Web Analytics는 프로젝트 설정으로 자동 삽입한다.
+- Cloudflare 대시보드는 이미 프로젝트에 연결된 저장소를 새 프로젝트에서 고르지 못하게 하고, 기존 프로젝트의 저장소도 바꿀 수 없다. 이전 때는 Pages API(`POST /accounts/:id/pages/projects`, `source.type=github`)로 블로그 프로젝트를 만들고 도메인과 DNS를 옮긴 뒤 이전 프로젝트(`noleunja`, `noleunja-blog`)를 삭제했다.
 - 두 프로젝트 모두 저장소 루트의 `functions/_middleware.js`(국가별 언어 분기)를 쓰고, 빌드 출력의 `_routes.json`으로 `/`에서만 실행한다.
 - GitHub Actions(`check.yml`)는 테스트와 빌드 검사만 하고 배포하지 않는다.
 - 배포 후 확인: `/?lang=en`이 302 → `/en/`과 `lang` 쿠키, `/en/` 200, 커스텀 도메인 응답에 noindex가 없음, `*.pages.dev`는 noindex.
 
 ## (이전) GitHub Pages 배포
 
-대상 저장소: `slim8020/slim8020.github.io`
+대상 저장소(당시): `slim8020/slim8020.github.io`
 
 운영 주소: `https://blog.noleunja.com`
 
