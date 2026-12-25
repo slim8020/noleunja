@@ -9,7 +9,7 @@ try:
 except ImportError:
     from build import ROOT, BuildError, check_links, require
 
-PUBLIC_FILES = {'index.html', 'en/index.html', '404.html', 'styles.css', 'robots.txt', 'sitemap.xml', '_headers', '_routes.json'}
+PUBLIC_FILES = {'index.html', 'en/index.html', '404.html', 'styles.css', 'robots.txt', 'ads.txt', 'sitemap.xml', '_headers', '_routes.json'}
 IDENTITY = '<meta name="generator" content="NOLEUNJA LAB homepage">'
 
 
@@ -56,4 +56,4 @@ if __name__ == '__main__':
         build_homepage(ROOT / 'homepage-site')
     except (BuildError, OSError) as error:
         raise SystemExit('홈페이지 빌드 실패: %s' % error)
-    print('공식 홈페이지: homepage-site/ (HTML 3개, 공개 파일 9개)')
+    print('공식 홈페이지: homepage-site/ (HTML 3개, 공개 파일 10개)')

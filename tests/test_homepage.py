@@ -16,7 +16,7 @@ class HomepageTests(unittest.TestCase):
             self.assertEqual(check_links(output), 3)
             self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob('*') if p.is_file()}, {
                 'index.html', 'en/index.html', '404.html', 'styles.css', 'favicon.svg',
-                'robots.txt', 'sitemap.xml', '_headers', '_routes.json',
+                'robots.txt', 'ads.txt', 'sitemap.xml', '_headers', '_routes.json',
             })
             page = (output / 'index.html').read_text()
             self.assertIn('<link rel="canonical" href="https://noleunja.com/">', page)
