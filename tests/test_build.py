@@ -114,6 +114,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('첫 아티클', home)
         self.assertNotIn('href="/articles/"', home)
         self.assertIn('static.cloudflareinsights.com/beacon.min.js', home)
+        self.assertIn('googletagmanager.com/gtag/js?id=G-', home)
         self.assertFalse((self.output / 'topics').exists())
         self.assertFalse((self.output / 'authors').exists())
         locations = {node.text for node in ET.parse(self.output / 'sitemap.xml').getroot().findall('{*}url/{*}loc')}
@@ -173,6 +174,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('noindex', page)
         self.assertNotIn('"@type": "BlogPosting"', page)
         self.assertNotIn('cloudflareinsights', page)
+        self.assertNotIn('googletagmanager', page)
         self.assertNotIn('draft-post', (self.output / 'sitemap.xml').read_text())
         self.assertNotIn('draft-post', (self.output / 'feed.xml').read_text())
         check_links(self.output)

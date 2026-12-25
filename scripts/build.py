@@ -328,7 +328,8 @@ UI = {
             '<section><h2>누구를 위한 기록인가요?</h2><p>품질 문제를 해결하는 QA·QE 엔지니어, 개발자, 품질 책임자와 기술 의사결정자를 위한 블로그입니다.</p></section>'
             '<section><h2>방법과 조건을 함께 설명합니다.</h2><p>한 가지 방법이 모든 상황에 통하지는 않습니다. 왜 선택했는지, 어디까지 확인했는지, 무엇을 더 살펴봐야 하는지 함께 설명하겠습니다.</p></section>'
             '<section id="privacy"><h2>개인정보 안내</h2><p>이 블로그는 회원가입, 댓글, 문의 양식을 운영하지 않으며 이름·이메일 같은 개인정보를 수집하지 않습니다.</p>'
-            '<p>방문 통계에는 쿠키를 사용하지 않는 Cloudflare Web Analytics를 사용합니다. 페이지 조회 수, 유입 경로, 국가, 기기·브라우저 종류를 집계된 형태로만 확인하며, 개별 방문자를 식별하거나 추적하지 않습니다. 광고나 마케팅 목적의 추적 도구는 사용하지 않습니다.</p>'
+            '<p>방문 통계에는 Cloudflare Web Analytics와 Google 애널리틱스를 사용합니다. Google 애널리틱스는 재방문 여부를 구분하기 위해 쿠키(_ga)를 저장하며, 페이지 조회 수, 유입 경로, 국가, 기기·브라우저 종류를 집계된 형태로만 확인합니다. 이름이나 이메일처럼 개인을 식별하는 정보는 보내지 않으며, 광고 목적으로 사용하지 않습니다.</p>'
+            '<p>통계 수집을 원하지 않으면 브라우저에서 쿠키를 차단하거나 <a href="https://tools.google.com/dlpage/gaoptout">Google 애널리틱스 차단 부가기능</a>을 사용할 수 있습니다. 이 안내는 노른자랩 홈페이지(noleunja.com)에도 똑같이 적용됩니다.</p>'
             '<p>사이트는 Cloudflare Pages로 제공됩니다. 접속 국가에 맞는 언어를 보여주기 위해 국가 정보를 확인하지만 저장하지 않으며, 언어를 직접 바꾸면 그 선택만 쿠키(lang)에 1년간 저장합니다.</p></section>'
             '<section><h2>공식 홈페이지</h2><p>노른자랩의 공식 홈페이지는 <a href="%s">noleunja.com</a>입니다. 이곳은 소프트웨어 품질에 관한 지식과 경험을 나누는 기술 블로그입니다.</p></section>'),
         'list_title': '아티클', 'list_desc': '품질을 정의하고, 검증하고, 개선하는 생각과 방법을 모읍니다.',
@@ -361,7 +362,8 @@ UI = {
             '<section><h2>Who is it for?</h2><p>QA and QE engineers, developers, quality leads and technical decision-makers who solve quality problems.</p></section>'
             '<section><h2>Methods come with their conditions.</h2><p>No single method works everywhere. We explain why we chose an approach, how far we verified it, and what still needs a closer look.</p></section>'
             '<section id="privacy"><h2>Privacy</h2><p>This blog has no sign-up, comments or contact forms, and does not collect personal information such as names or email addresses.</p>'
-            '<p>Visit statistics come from Cloudflare Web Analytics, which uses no cookies. We only see aggregated page views, referrers, countries and device or browser types, and we do not identify or track individual visitors. We use no advertising or marketing trackers.</p>'
+            '<p>Visit statistics come from Cloudflare Web Analytics and Google Analytics. Google Analytics stores a cookie (_ga) to tell returning visitors apart, and we only see aggregated page views, referrers, countries and device or browser types. We send no identifying information such as names or email addresses, and we do not use the data for advertising.</p>'
+            '<p>To opt out, block cookies in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>. This notice also applies to the NOLEUNJA LAB homepage (noleunja.com).</p>'
             '<p>The site is served by Cloudflare Pages. Your country is checked, but not stored, to show a matching language; if you switch languages yourself, only that choice is stored in a cookie (lang) for one year.</p></section>'
             '<section><h2>Company site</h2><p>Our company site is <a href="%s">noleunja.com</a>. This is our engineering blog for sharing knowledge and experience about software quality.</p></section>'),
         'list_title': 'Articles', 'list_desc': 'Ideas and methods for defining, verifying and improving quality.',
@@ -432,9 +434,11 @@ class Site:
         canonical = '<link rel="canonical" href="%s">' % esc(self.canonical(path)) if not self.preview and path != '/404.html' else ''
         structured = '<script type="application/ld+json">%s</script>' % json_script(schema) if schema and indexing else ''
         banner = '<div class="preview-banner">%s</div>' % t['preview'] if self.preview else ''
-        # Cloudflare Web Analytics, production only so local previews are not counted.
-        token = self.settings.get('analyticsToken')
+        # Cloudflare Web Analytics and Google Analytics, production only so local previews are not counted.
+        token, ga = self.settings.get('analyticsToken'), self.settings.get('gaMeasurementId')
         analytics = '' if self.preview or not token else '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="%s"></script>' % esc(json.dumps({'token': token}))
+        if ga and not self.preview:
+            analytics += GTAG % {'id': esc(ga)}
         document = '''<!doctype html>
 <html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(title)s</title><meta name="description" content="%(description)s">%(robots)s%(canonical)s%(alternates)s
@@ -635,6 +639,9 @@ def write_index(output, sites, preview):
         (output / '_routes.json').write_text('{"version": 1, "include": ["/"], "exclude": []}\n', encoding='utf-8')
         (output / '_headers').write_text(HEADERS, encoding='utf-8')
 
+
+GTAG = '''<script async src="https://www.googletagmanager.com/gtag/js?id=%(id)s"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','%(id)s');</script>'''
 
 HEADERS = '''/*
   X-Content-Type-Options: nosniff

@@ -67,4 +67,5 @@ Cloudflare 미리보기와 pages.dev 보조 주소에는 `_headers`로 noindex�
 ## 방문 분석과 검색
 
 - Cloudflare Web Analytics(쿠키 없음): noleunja.com은 Pages 프로젝트 설정에서 자동 삽입, blog.noleunja.com은 `content/site.json`의 `analyticsToken`으로 운영 빌드에만 비콘을 넣는다. 로컬 미리보기는 집계하지 않는다.
+- Google 애널리틱스 4: slim8020@gmail.com의 GA 계정·속성 "노른자랩"(대한민국 시간, KRW). Google 권장에 따라 웹 스트림 하나(측정 ID `G-3R3ZGJ35LE`)를 두 사이트가 함께 쓰고, 보고서에서 호스트 이름으로 나눠 본다. 홈페이지는 `homepage/index.html`·`homepage/en/index.html`의 `<head>`에, 블로그는 `content/site.json`의 `gaMeasurementId`로 운영 빌드에만 태그를 넣는다. GA는 쿠키(_ga)를 쓰므로 블로그 소개의 개인정보 안내(`/about/#privacy`)에 적고 홈페이지 하단에서 연결한다.
 - Google Search Console: `sc-domain:noleunja.com` 도메인 속성(Cloudflare DNS TXT로 인증, 레코드 삭제 금지). 두 사이트의 sitemap.xml을 제출했다.

@@ -40,6 +40,8 @@ class HomepageTests(unittest.TestCase):
             for html_page in (page, english):
                 self.assertIn('href="mailto:noleunja.lab@gmail.com"', html_page)
                 self.assertIn('href="https://www.youtube.com/@noleunja-lab"', html_page)
+                self.assertIn('googletagmanager.com/gtag/js?id=G-3R3ZGJ35LE', html_page)
+                self.assertIn('/about/#privacy', html_page)
             self.assertIn('noindex', (output / '404.html').read_text())
             headers = (output / '_headers').read_text()
             self.assertIn('https://:project.pages.dev/*', headers)
